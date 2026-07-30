@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ContS&amp;M | Contabilidade Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine: #3B0E1E;
+    --wine-deep: #250714;
+    --wine-soft: #5A1A32;
+    --orange: #E2711D;
+    --orange-light: #F3A83C;
+    --cream: #FBF5EC;
+    --paper: #FFFFFF;
+    --ink: #241016;
+    --ink-soft: #6B5A5F;
+    --line: rgba(59,14,30,0.14);
+    --shadow: 0 20px 50px -25px rgba(37,7,20,0.35);
+    --radius: 18px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family: 'Fraunces', serif;
+    color: var(--wine-deep);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  a{ color: inherit; text-decoration: none; }
+  ul{ margin:0; padding:0; list-style:none; }
+  img{ max-width: 100%; display:block; }
+  .mono{ font-family:'IBM Plex Mono', monospace; letter-spacing: 0.02em; }
+
+  :focus-visible{
+    outline: 2px solid var(--orange);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+
+  .wrap{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- Spiral signature (echoes the logo mark) ---------- */
+  .spiral-mark{
+    display:block;
+  }
+  .spiral-rotate{
+    animation: spin 40s linear infinite;
+    transform-origin: center;
+  }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+
+  /* ---------- Header ---------- */
+  header{
+    position: sticky;
+    top:0;
+    z-index: 50;
+    background: rgba(251,245,236,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding: 16px 32px;
+    max-width: 1180px;
+    margin:0 auto;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size: 1.3rem;
+    color: var(--wine-deep);
+  }
+  .brand .amp{ color: var(--orange); }
+  .nav-links{
+    display:flex;
+    gap: 28px;
+    font-weight:600;
+    font-size: 0.92rem;
+    color: var(--wine-soft);
+  }
+  .nav-links a{ padding: 6px 2px; border-bottom: 2px solid transparent; transition: border-color .2s; }
+  .nav-links a:hover{ border-color: var(--orange); }
+  .nav-cta{
+    background: var(--wine-deep);
+    color: var(--cream);
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    transition: transform .2s ease, background .2s ease;
+  }
+  .nav-cta:hover{ background: var(--orange); transform: translateY(-1px); }
+  @media (max-width: 760px){ .nav-links{ display:none; } }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position: relative;
+    overflow: hidden;
+    padding: 90px 0 70px;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 48px;
+    align-items:center;
+  }
+  @media (max-width: 900px){ .hero-grid{ grid-template-columns: 1fr; } }
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--orange);
+    background: rgba(226,113,29,0.1);
+    border: 1px solid rgba(226,113,29,0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 22px;
+  }
+  .hero h1{
+    font-size: clamp(2.3rem, 4.2vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1.08;
+  }
+  .hero h1 .accent{ color: var(--orange); font-style: italic; font-weight:500; }
+  .hero p.lede{
+    margin-top: 22px;
+    font-size: 1.12rem;
+    color: var(--ink-soft);
+    max-width: 46ch;
+  }
+  .hero-ctas{
+    display:flex;
+    gap:14px;
+    margin-top: 34px;
+    flex-wrap: wrap;
+  }
+  .btn-primary, .btn-secondary{
+    padding: 15px 26px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary{
+    background: linear-gradient(120deg, var(--orange), var(--orange-light));
+    color: var(--wine-deep);
+    box-shadow: 0 14px 30px -12px rgba(226,113,29,0.55);
+  }
+  .btn-primary:hover{ transform: translateY(-2px); }
+  .btn-secondary{
+    border: 1.5px solid var(--wine-deep);
+    color: var(--wine-deep);
+  }
+  .btn-secondary:hover{ background: var(--wine-deep); color: var(--cream); }
+
+  .hero-visual{
+    position: relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .hero-photo-card{
+    width: min(390px, 80vw);
+    aspect-ratio: 0.82;
+    position: relative;
+  }
+  .hero-photo-card::before{
+    content:"";
+    position:absolute;
+    inset: 38px 16px 0;
+    background: linear-gradient(140deg, rgba(59,14,30,0.12), rgba(226,113,29,0.18));
+    border-radius: 28px;
+    transform: rotate(-4deg);
+  }
+  .hero-person-image{
+    position:absolute;
+    inset: 0;
+    width:100%;
+    height:100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+  }
+  .floating-card{
+    position:absolute;
+    background: var(--paper);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 14px 16px;
+    width: 148px;
+    color: var(--wine-deep);
+    border: 1px solid var(--line);
+    z-index: 3;
+  }
+  .card-icon{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:22px;
+    height:22px;
+    margin-bottom:8px;
+    border-radius:50%;
+    background: var(--orange);
+    color: var(--paper);
+    font-weight:800;
+    font-size:0.72rem;
+    line-height:1;
+  }
+  .floating-card strong,
+  .floating-card span:not(.card-icon){
+    display:block;
+  }
+  .floating-card strong{
+    color: var(--orange);
+    font-size: 1rem;
+    line-height:1.08;
+    margin-bottom:4px;
+  }
+  .floating-card span:not(.card-icon){
+    color: var(--ink-soft);
+    font-size:0.76rem;
+    line-height:1.22;
+  }
+  .floating-card-top{ top: 7%; right: -11%; }
+  .floating-card-middle{ top: 43%; left: -14%; }
+  .floating-card-bottom{ right: -11%; bottom: 8%; }
+
+  /* ---------- Trust banner ---------- */
+  .trust{
+    background: var(--wine-deep);
+    color: var(--cream);
+    padding: 26px 0;
+  }
+  .trust .wrap{
+    display:flex;
+    align-items:center;
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content:space-between;
+  }
+  .trust-icon{
+    width: 44px; height:44px;
+    flex: none;
+  }
+  .trust p{
+    margin:0;
+    font-size: 1.02rem;
+    font-weight: 600;
+  }
+  .trust .go{ color: var(--orange-light); font-family:'Fraunces', serif; font-style: italic; font-weight: 600; }
+
+  /* ---------- Section heading pattern ---------- */
+  .section{ padding: 92px 0; }
+  .section-head{
+    text-align:center;
+    max-width: 620px;
+    margin: 0 auto 56px;
+  }
+  .section-head .eyebrow{ margin-bottom: 16px; }
+  .section-head h2{
+    font-size: clamp(1.9rem, 3vw, 2.5rem);
+    font-weight: 600;
+  }
+  .rule{
+    width: 64px;
+    height: 3px;
+    background: var(--orange);
+    margin: 18px auto 0;
+    border-radius: 2px;
+  }
+
+  /* ---------- Services ---------- */
+  .services-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+  @media (max-width: 980px){ .services-grid{ grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px){ .services-grid{ grid-template-columns: 1fr; } }
+
+  .service-card{
+    background: var(--paper);
+    border-radius: var(--radius);
+    padding: 30px 26px 26px;
+    border: 1px solid var(--line);
+    position: relative;
+    overflow:hidden;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .service-card:hover{ transform: translateY(-6px); box-shadow: var(--shadow); }
+  .service-card::before{
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0;
+    height: 4px;
+    background: var(--bar, var(--orange));
+  }
+  .service-icon{
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom: 18px;
+    background: var(--bar, var(--orange));
+  }
+  .service-icon svg{ width: 26px; height: 26px; stroke: #fff; fill:none; }
+  .service-card h3{
+    font-size: 1.18rem;
+    margin-bottom: 14px;
+    color: var(--bar-dark, var(--wine-deep));
+  }
+  .service-card li{
+    display:flex;
+    gap: 10px;
+    padding: 7px 0;
+    font-size: 0.93rem;
+    color: var(--ink-soft);
+    border-top: 1px dashed var(--line);
+  }
+  .service-card li:first-of-type{ border-top:none; }
+  .service-card li .tick{ flex:none; width:16px; height:16px; margin-top:3px; color: var(--bar, var(--orange)); }
+
+  .card-contabil{ --bar:#2E6FA3; --bar-dark:#1F4F78; }
+  .card-fiscal{ --bar:#2F8F55; --bar-dark:#1E623A; }
+  .card-dp{ --bar:#5B3B8C; --bar-dark:#432A67; }
+  .card-bpo{ --bar: var(--orange); --bar-dark:#B85A16; }
+
+  /* ---------- Why us ---------- */
+  .why{
+    background: var(--wine-deep);
+    color: var(--cream);
+    border-radius: 28px;
+    padding: 56px 44px;
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px;
+  }
+  @media (max-width: 860px){ .why{ grid-template-columns: 1fr; } }
+  .why-item{ display:flex; gap:16px; }
+  .why-item .idx{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--orange-light);
+    border: 1px solid rgba(243,168,60,0.4);
+    border-radius: 999px;
+    width: 34px; height: 34px;
+    display:flex; align-items:center; justify-content:center;
+    flex: none;
+  }
+  .why-item h4{ color: var(--cream); font-size: 1.08rem; margin-bottom:8px; }
+  .why-item p{ margin:0; color: rgba(251,245,236,0.75); font-size: 0.92rem; }
+
+  /* ---------- Plans ---------- */
+  .plans-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+  }
+  @media (max-width: 820px){ .plans-grid{ grid-template-columns: 1fr; } }
+  .plan-card{
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    display:flex;
+    flex-direction: column;
+  }
+  .plan-card.featured{
+    background: var(--wine-deep);
+    color: var(--cream);
+    box-shadow: var(--shadow);
+  }
+  .plan-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--orange);
+  }
+  .plan-card.featured .plan-tag{ color: var(--orange-light); }
+  .plan-card h3{
+    font-size: 1.6rem;
+    margin: 8px 0 4px;
+  }
+  .plan-card.featured h3{ color: var(--cream); }
+  .plan-sub{ color: var(--ink-soft); font-size: 0.94rem; margin-bottom: 22px; }
+  .plan-card.featured .plan-sub{ color: rgba(251,245,236,0.7); }
+  .plan-fit{
+    background: rgba(59,14,30,0.05);
+    border-radius: 12px;
+    padding: 16px 18px;
+    font-size: 0.88rem;
+    margin-bottom: 24px;
+  }
+  .plan-card.featured .plan-fit{ background: rgba(251,245,236,0.08); }
+  .plan-fit li{ padding: 5px 0; display:flex; gap:8px; }
+  .plan-list{ flex:1; }
+  .plan-list li{
+    padding: 10px 0;
+    border-top: 1px dashed var(--line);
+    display:flex;
+    gap: 10px;
+    font-size: 0.95rem;
+  }
+  .plan-card.featured .plan-list li{ border-top-color: rgba(251,245,236,0.18); }
+  .plan-list li:first-child{ border-top:none; }
+  .plan-list .tick{ flex:none; width:18px; height:18px; margin-top:2px; color: var(--orange); }
+  .plan-card.featured .plan-list .tick{ color: var(--orange-light); }
+  .plan-foot{
+    margin-top: 26px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    background: var(--orange);
+    color: var(--wine-deep);
+  }
+  .plan-card.featured .plan-foot{ background: var(--orange-light); }
+
+  /* ---------- CTA ---------- */
+  .cta{
+    background: linear-gradient(135deg, var(--wine-deep), var(--wine));
+    border-radius: 28px;
+    padding: 56px 44px;
+    color: var(--cream);
+    display:grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 32px;
+    align-items:center;
+  }
+  @media (max-width: 780px){ .cta{ grid-template-columns: 1fr; } }
+  .cta h2{ color: var(--cream); font-size: clamp(1.7rem, 3vw, 2.2rem); margin-bottom: 12px; }
+  .cta p{ color: rgba(251,245,236,0.78); margin:0; max-width: 46ch; }
+  .cta-box{
+    background: rgba(251,245,236,0.08);
+    border: 1px solid rgba(251,245,236,0.2);
+    border-radius: 18px;
+    padding: 26px;
+    text-align:center;
+  }
+  .cta-box .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--orange-light);
+  }
+  .cta-box .num{
+    font-family:'Fraunces', serif;
+    font-size: 1.7rem;
+    font-weight: 600;
+    margin: 8px 0 18px;
+  }
+  .cta-box a.wa{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background: #2FBF60;
+    color: #0E3A1F;
+    font-weight: 700;
+    padding: 13px 22px;
+    border-radius: 999px;
+    transition: transform .2s ease;
+  }
+  .cta-box a.wa:hover{ transform: translateY(-2px); }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background: var(--wine-deep);
+    color: rgba(251,245,236,0.85);
+    padding: 24px 0;
+    text-align:center;
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  footer .accent{ color: var(--orange-light); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">Cont<span class="amp">S&amp;M</span></div>
+    <nav class="nav-links">
+      <a href="#servicos">Serviços</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#planos">Planos</a>
+    </nav>
+    <a class="nav-cta" href="https://wa.me/5513997896047" target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Contabilidade digital</span>
+        <h1>Contabilidade completa e <span class="accent">estratégica</span><br>para sua empresa crescer.</h1>
+        <p class="lede">Segurança, organização e resultados para o seu negócio ir mais longe — com um time que cuida da gestão enquanto você cuida do que importa: crescer.</p>
+        <div class="hero-ctas">
+          <a class="btn-primary" href="https://wa.me/5513997896047" target="_blank" rel="noopener">
+            Solicitar proposta
+          </a>
+          <a class="btn-secondary" href="#planos">Ver planos</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-photo-card">
+          <img class="hero-person-image" src="magnific_professional-brazilian-wo_kLuk0UY16B.png" alt="Profissional de contabilidade digital em atendimento online">
+          <div class="floating-card floating-card-top">
+            <span class="card-icon">+</span>
+            <strong>6 anos</strong>
+            <span>de experiência contábil</span>
+          </div>
+          <div class="floating-card floating-card-middle">
+            <span class="card-icon">✓</span>
+            <strong>Contador</strong>
+            <span>responsabilidade e confiança</span>
+          </div>
+          <div class="floating-card floating-card-bottom">
+            <span class="card-icon">BR</span>
+            <strong>Brasil</strong>
+            <span>atendimento 100% online</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <div class="trust">
+    <div class="wrap">
+      <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="#F3A83C" stroke-width="1.6"><path d="M12 2l8 3v6c0 5-3.4 8.6-8 11-4.6-2.4-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p>Conformidade, eficiência e tranquilidade para sua empresa <span class="go">ir mais longe.</span></p>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="section" id="servicos">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Nossos serviços</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="services-grid">
+
+        <div class="service-card card-contabil">
+          <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2" stroke-linecap="round"/></svg></div>
+          <h3>Contábil</h3>
+          <ul>
+            <li><span class="tick">●</span>Escrituração contábil</li>
+            <li><span class="tick">●</span>Balanços e DRE</li>
+            <li><span class="tick">●</span>Relatórios gerenciais</li>
+            <li><span class="tick">●</span>Análise e orientações contábeis</li>
+          </ul>
+        </div>
+
+        <div class="service-card card-fiscal">
+          <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4" stroke-linecap="round"/></svg></div>
+          <h3>Fiscal</h3>
+          <ul>
+            <li><span class="tick">●</span>Apuração de impostos</li>
+            <li><span class="tick">●</span>Obrigações acessórias</li>
+            <li><span class="tick">●</span>Emissão de notas fiscais</li>
+            <li><span class="tick">●</span>Consultoria e planejamento fiscal</li>
+          </ul>
+        </div>
+
+        <div class="service-card card-dp">
+          <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 14.2c2.9.2 5 2.4 5 5.3" stroke-linecap="round"/></svg></div>
+          <h3>Departamento Pessoal</h3>
+          <ul>
+            <li><span class="tick">●</span>Admissão e demissão</li>
+            <li><span class="tick">●</span>Folha de pagamento</li>
+            <li><span class="tick">●</span>Encargos e obrigações</li>
+            <li><span class="tick">●</span>eSocial e DCTFWeb</li>
+            <li><span class="tick">●</span>Orientações trabalhistas</li>
+          </ul>
+        </div>
+
+        <div class="service-card card-bpo">
+          <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M4 20V10M11 20V4M18 20v-7" stroke-linecap="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div>
+          <h3>BPO Financeiro</h3>
+          <ul>
+            <li><span class="tick">●</span>Contas a pagar e receber</li>
+            <li><span class="tick">●</span>Conciliação bancária</li>
+            <li><span class="tick">●</span>Fluxo de caixa</li>
+            <li><span class="tick">●</span>Relatórios financeiros</li>
+            <li><span class="tick">●</span>Análise de resultados</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section" id="diferenciais" style="padding-top:0;">
+    <div class="wrap">
+      <div class="why">
+        <div class="why-item">
+          <span class="idx mono">01</span>
+          <div>
+            <h4>Foco no seu negócio</h4>
+            <p>Deixe a gestão conosco e tenha mais tempo para crescer.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="idx mono">02</span>
+          <div>
+            <h4>Segurança e conformidade</h4>
+            <p>Processos alinhados à legislação e sem riscos para sua empresa.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="idx mono">03</span>
+          <div>
+            <h4>Redução de custos</h4>
+            <p>Menos custos com equipe e estrutura, mais eficiência e resultados.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANS -->
+  <section class="section" id="planos">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Planos sob medida</span>
+        <h2>Escolha o plano ideal para o seu momento</h2>
+        <div class="rule"></div>
+      </div>
+
+      <div class="plans-grid">
+
+        <div class="plan-card">
+          <span class="plan-tag mono">Plano básico</span>
+          <h3>Essencial</h3>
+          <p class="plan-sub">Para manter sua empresa em dia e pronta para crescer.</p>
+          <ul class="plan-fit">
+            <li>ME ou EPP (Empresas de Pequeno Porte)</li>
+            <li>Faturamento até R$ 350.000,00</li>
+            <li>Simples Nacional e Lucro Presumido</li>
+            <li>Todos os segmentos do mercado</li>
+          </ul>
+          <ul class="plan-list">
+            <li><span class="tick">✓</span>Atendimento com especialistas em seu segmento</li>
+            <li><span class="tick">✓</span>Suporte via WhatsApp, e-mail e telefone</li>
+            <li><span class="tick">✓</span>Folha de pagamento e encargos</li>
+            <li><span class="tick">✓</span>Apuração das obrigações fiscais</li>
+            <li><span class="tick">✓</span>Contabilidade e relatórios gerenciais</li>
+          </ul>
+          <div class="plan-foot">Foco no que é essencial para manter sua empresa em dia.</div>
+        </div>
+
+        <div class="plan-card featured">
+          <span class="plan-tag mono">Plano intermediário</span>
+          <h3>Estratégico</h3>
+          <p class="plan-sub">Para levar sua empresa ao próximo nível.</p>
+          <ul class="plan-fit">
+            <li>Simples Nacional e Lucro Presumido</li>
+            <li>Faturamento acima de R$ 350.000,00</li>
+          </ul>
+          <ul class="plan-list">
+            <li><span class="tick">✓</span>Contabilidade e relatórios gerenciais com prazos sob medida</li>
+            <li><span class="tick">✓</span>Gestão de folha de pagamento</li>
+            <li><span class="tick">✓</span>Suporte contínuo com especialistas operacionais</li>
+            <li><span class="tick">✓</span>Reuniões estratégicas sempre que necessário</li>
+            <li><span class="tick">✓</span>Planejamento tributário para economia fiscal</li>
+            <li><span class="tick">✓</span>Relatórios personalizados conforme demanda</li>
+          </ul>
+          <div class="plan-foot">Estratégia e visão para levar sua empresa ao próximo nível.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="padding-top:0;">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>Vamos conversar?</h2>
+          <p>Solicite uma proposta personalizada e descubra como podemos ajudar sua empresa a crescer.</p>
+        </div>
+        <div class="cta-box">
+          <div class="label">Atendimento rápido pelo WhatsApp</div>
+          <div class="num">13 99789-6047</div>
+          <a class="wa" href="https://wa.me/5513997896047" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5.6 14.3c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5.2.5.8 1.9.8 2 .1.2.1.4 0 .6-.1.2-.2.3-.4.5-.2.2-.4.5-.5.6-.2.2-.4.4-.2.7.2.3.9 1.5 1.9 2.4 1.3 1.2 2.4 1.5 2.7 1.7.3.2.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.7.8 2 1 .3.1.5.2.6.3.1.2.1.7-.1 1.4z"/></svg>
+            Enviar mensagem
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Gestão <span class="accent">inteligente</span>. Empresa <span class="accent">forte</span>. Resultados <span class="accent">reais</span>.
+</footer>
+
+</body>
+</html>
